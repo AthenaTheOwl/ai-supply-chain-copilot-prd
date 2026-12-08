@@ -99,3 +99,19 @@ smoke test approves and stages a case, corrects a source, verifies the old recei
 disappears and staging is blocked, then reapproves the new revision. This is a
 synthetic local workflow demonstration; production authorization still requires
 server-side binding, authenticated approvers, and an audit record.
+
+## Approval after an interrupted session
+
+A planner comes back to a saved proposal. The supplier quote and inventory
+record behind it cannot be opened. Keep the draft visible, clear its staging
+receipt, and block approval until the planner can inspect the cited versions
+again. Recovering the records allows a fresh review. Their return alone cannot
+authorize an order. The workbench exercises this sequence with **Simulate missing
+evidence after restart** and **Reload cited records**.
+
+This matters when choosing a deployment model. Microsoft's December 7 public
+preview for Foundry agents on customer-operated AKS supports container images
+but lists session memory snapshots as unsupported. A deployment on that model
+needs a durable application record for the exception ID, source revisions and
+approver. A successful worker restart tells the planner nothing about which
+quote the buyer reviewed. [Microsoft's AKS preview and limitations](https://devblogs.microsoft.com/foundry/hosted-agents-on-your-own-aks-public-preview/)

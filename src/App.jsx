@@ -229,16 +229,24 @@ function App() {
   const [approved, setApproved] = useState({});
   const [staged, setStaged] = useState({});
   const [evidenceRevisions, setEvidenceRevisions] = useState({});
+  const [missingEvidence, setMissingEvidence] = useState({});
 
   const selected = useMemo(
     () => exceptions.find((item) => item.id === selectedId) ?? exceptions[0],
     [selectedId],
   );
   const evidenceRevision = evidenceRevisions[selected.id] ?? 1;
-  const isApproved = approved[selected.id] === evidenceRevision;
-  const isStaged = staged[selected.id] === evidenceRevision;
+  const evidenceAvailable = !missingEvidence[selected.id];
+  const isApproved = evidenceAvailable && approved[selected.id] === evidenceRevision;
+  const isStaged = isApproved && staged[selected.id] === evidenceRevision;
+  const gates = selected.gates.map((gate) =>
+    !evidenceAvailable && gate[0] === "Citation coverage"
+      ? ["Citation coverage", "blocked", "The cited records must be reloaded before review."]
+      : gate,
+  );
 
   function approveAction() {
+    if (!evidenceAvailable) return;
     setApproved((current) => ({ ...current, [selected.id]: evidenceRevision }));
   }
 
@@ -257,6 +265,11 @@ function App() {
       ...current,
       [selected.id]: (current[selected.id] ?? 1) + 1,
     }));
+  }
+
+  function simulateInterruptedReview() {
+    resetAction();
+    setMissingEvidence((current) => ({ ...current, [selected.id]: true }));
   }
 
   return (
@@ -342,7 +355,7 @@ function App() {
             <h2>Source snippets</h2>
           </div>
           <div className="evidence-list">
-            {selected.evidence.map((source, index) => (
+            {evidenceAvailable && selected.evidence.map((source, index) => (
               <article className="evidence-card" key={source.id}>
                 <div className="source-topline">
                   <span>{source.source}</span>
@@ -356,9 +369,23 @@ function App() {
               </article>
             ))}
           </div>
-          <button className="secondary" onClick={correctEvidence} type="button">
-            Simulate corrected evidence
-          </button>
+          {evidenceAvailable ? (
+            <div className="button-row">
+              <button className="secondary" onClick={correctEvidence} type="button">
+                Simulate corrected evidence
+              </button>
+              <button className="secondary" onClick={simulateInterruptedReview} type="button">
+                Simulate missing evidence after restart
+              </button>
+            </div>
+          ) : (
+            <>
+              <p role="alert">The resumed session has the proposal but cannot open its cited records.</p>
+              <button className="secondary" onClick={() => setMissingEvidence((current) => ({ ...current, [selected.id]: false }))} type="button">
+                Reload cited records
+              </button>
+            </>
+          )}
         </section>
 
         <aside className="action-panel" aria-label="Recommendation and gates">
@@ -375,8 +402,10 @@ function App() {
               <strong>{selected.action.externalAction}</strong>
             </div>
             <p className="impact">{selected.action.impact}</p>
-            <p>Evidence revision {evidenceRevision}. Approval applies to this revision only.</p>
-            {evidenceRevision > 1 && !isApproved && (
+            <p>{evidenceAvailable
+              ? `Evidence revision ${evidenceRevision}. Approval applies to this revision only.`
+              : "Approval is blocked until the planner can inspect the sources again."}</p>
+            {evidenceAvailable && evidenceRevision > 1 && !isApproved && (
               <p role="alert">Evidence changed. Review and approve again before staging.</p>
             )}
             <div className="refs">
@@ -385,7 +414,7 @@ function App() {
               ))}
             </div>
             <div className="button-row">
-              <button className="primary" onClick={approveAction} type="button">
+              <button className="primary" disabled={!evidenceAvailable} onClick={approveAction} type="button">
                 Approve as human
               </button>
               <button className="secondary" onClick={resetAction} type="button">
@@ -411,7 +440,7 @@ function App() {
             <p className="eyebrow">Proof gates</p>
             <h2>Unsafe automation blockers</h2>
             <ul className="gate-list">
-              {selected.gates.map(([name, state, note]) => (
+              {gates.map(([name, state, note]) => (
                 <li key={name}>
                   <span className={`gate-state ${state}`}>{gateLabels[state]}</span>
                   <div>

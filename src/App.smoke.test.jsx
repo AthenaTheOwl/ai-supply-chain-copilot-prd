@@ -57,6 +57,29 @@ afterEach(() => {
 });
 
 describe("exception workbench smoke", () => {
+  it("requires recovered sources and fresh approval after a session loses its evidence", () => {
+    renderWorkbench();
+    const panel = getSection("Recommendation and gates");
+    const detail = getSection("Selected exception detail");
+    click(getButtonByText("Approve as human"));
+    click(getButtonByText("Stage approved action"));
+    click(getButtonByText("Simulate missing evidence after restart"));
+    assert.equal(detail.querySelectorAll(".evidence-card").length, 0);
+    assert.equal(panel.querySelector('[role="status"]'), null);
+    assert.match(compactText(panel), /BlockedCitation coverage/);
+    assert.equal(getButtonByText("Approve as human").disabled, true);
+    assert.equal(getButtonByText("Approval required").disabled, true);
+    click(getButtonByText("Capacitor supplier scorecard crossed risk threshold"));
+    assert.equal(getButtonByText("Approve as human").disabled, false);
+    click(getButtonByText("CTRL-7782 controller boards missed ship commit"));
+    click(getButtonByText("Reload cited records"));
+    assert.equal(detail.querySelectorAll(".evidence-card").length, 4);
+    assert.equal(getButtonByText("Approval required").disabled, true);
+    click(getButtonByText("Approve as human"));
+    click(getButtonByText("Stage approved action"));
+    assert.match(compactText(panel.querySelector('[role="status"]')), /evidence revision 1/);
+  });
+
   it("invalidates both approval and staged receipt when cited evidence changes", () => {
     renderWorkbench();
     click(getButtonByText("Approve as human"));
