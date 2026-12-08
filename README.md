@@ -80,7 +80,7 @@ python scripts/eval_scorecard.py
 
 ## Evidence corrections and approval
 
-The synthetic workbench binds approval and staged receipts to the reviewed evidence revision. Use **Simulate corrected evidence** after approving a case: staging blocks until the current revision is reviewed and approved again. The [trust model](06-eval-and-trust-model.md#approval-after-an-evidence-change) describes the boundary.
+The synthetic workbench binds approval and staged receipts to the reviewed evidence revision. **Simulate corrected evidence** invalidates an approved proposal. **Simulate missing evidence after restart** keeps the draft visible while blocking approval. Reload the records and review the proposal again before staging. [Approval and recovery rules](06-eval-and-trust-model.md#approval-after-an-evidence-change)
 
 ## License
 
