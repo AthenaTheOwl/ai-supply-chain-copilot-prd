@@ -111,7 +111,7 @@ evidence after restart** and **Reload cited records**.
 
 This matters when choosing a deployment model. Microsoft's December 7 public
 preview for Foundry agents on customer-operated AKS supports container images
-but lists session memory snapshots as unsupported. A deployment on that model
-needs a durable application record for the exception ID, source revisions and
+but lists memory snapshots as unsupported. This project assumes that a deployment
+without them needs a durable application record for the exception ID, source revisions and
 approver. A successful worker restart tells the planner nothing about which
 quote the buyer reviewed. [Microsoft's AKS preview and limitations](https://devblogs.microsoft.com/foundry/hosted-agents-on-your-own-aks-public-preview/)
