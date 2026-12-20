@@ -80,6 +80,8 @@ python scripts/eval_scorecard.py
 
 ## Evidence corrections and approval
 
+Approve a recommendation and select **Stage approved action**. **Download decision receipt** saves the proposed action, simulated approver, staging time and source snippets for that evidence revision. The file records a local simulation. Revising the evidence or resetting approval removes the current download until the new decision is staged.
+
 The synthetic workbench binds approval and staged receipts to the reviewed evidence revision. **Simulate corrected evidence** invalidates an approved proposal. **Simulate missing evidence after restart** keeps the draft visible while blocking approval. Reload the records and review the proposal again before staging. [Approval and recovery rules](06-eval-and-trust-model.md#approval-after-an-evidence-change)
 
 ## License

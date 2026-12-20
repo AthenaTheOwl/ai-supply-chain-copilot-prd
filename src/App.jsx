@@ -224,6 +224,8 @@ const gateLabels = {
   review: "Review",
 };
 
+const correctionNote = "Synthetic correction: the source now requires reconfirmation. Review this recommendation again.";
+
 function App() {
   const [selectedId, setSelectedId] = useState(exceptions[0].id);
   const [approved, setApproved] = useState({});
@@ -238,7 +240,8 @@ function App() {
   const evidenceRevision = evidenceRevisions[selected.id] ?? 1;
   const evidenceAvailable = !missingEvidence[selected.id];
   const isApproved = evidenceAvailable && approved[selected.id] === evidenceRevision;
-  const isStaged = isApproved && staged[selected.id] === evidenceRevision;
+  const receipt = staged[selected.id];
+  const isStaged = isApproved && receipt?.evidence_revision === evidenceRevision;
   const gates = selected.gates.map((gate) =>
     !evidenceAvailable && gate[0] === "Citation coverage"
       ? ["Citation coverage", "blocked", "The cited records must be reloaded before review."]
@@ -256,8 +259,23 @@ function App() {
   }
 
   function stageAction() {
-    if (!isApproved) return;
-    setStaged((current) => ({ ...current, [selected.id]: evidenceRevision }));
+    if (!isApproved || isStaged) return;
+    const snapshot = {
+      status: "staged in local simulation",
+      external_action_sent: false,
+      exception_id: selected.id,
+      title: selected.title,
+      staged_at_utc: new Date().toISOString(),
+      simulated_approver: selected.action.approver,
+      proposed_action: selected.action.externalAction,
+      recommendation: selected.action.copy,
+      evidence_revision: evidenceRevision,
+      action_source_ids: selected.action.refs,
+      evidence: selected.evidence.map((source, index) =>
+        index === 0 && evidenceRevision > 1 ? { ...source, correction: correctionNote } : { ...source }
+      ),
+    };
+    setStaged((current) => ({ ...current, [selected.id]: snapshot }));
   }
 
   function correctEvidence() {
@@ -363,7 +381,7 @@ function App() {
                 </div>
                 <p>{source.snippet}</p>
                 {index === 0 && evidenceRevision > 1 && (
-                  <p>Synthetic correction: the source now requires reconfirmation. Review this recommendation again.</p>
+                  <p>{correctionNote}</p>
                 )}
                 <span className="freshness">{source.freshness}</span>
               </article>
@@ -423,16 +441,22 @@ function App() {
             </div>
             <button
               className="wide"
-              disabled={!isApproved}
+              disabled={!isApproved || isStaged}
               onClick={stageAction}
               type="button"
             >
               {isApproved ? "Stage approved action" : "Approval required"}
             </button>
             {isStaged && (
-              <p className="receipt" role="status">
-                Receipt staged: approval token bound to {selected.id}, evidence revision {evidenceRevision}; no live system was called.
-              </p>
+              <div className="receipt">
+                <p role="status">Receipt staged: approval token bound to {selected.id}, evidence revision {evidenceRevision}; no live system was called.</p>
+                <a
+                  href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(receipt, null, 2))}`}
+                  download={`${selected.id}-r${evidenceRevision}.json`}
+                >
+                  Download decision receipt
+                </a>
+              </div>
             )}
           </section>
 

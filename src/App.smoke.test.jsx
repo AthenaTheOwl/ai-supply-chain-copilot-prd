@@ -57,6 +57,29 @@ afterEach(() => {
 });
 
 describe("exception workbench smoke", () => {
+  it("exports only the currently staged revision, with the evidence the planner reviewed", () => {
+    renderWorkbench();
+    const panel = getSection("Recommendation and gates");
+    const download = () => panel.querySelector("a[download]");
+    const read = () => JSON.parse(decodeURIComponent(download().href.split(",").slice(1).join(",")));
+    assert.equal(download(), null);
+    click(getButtonByText("Approve as human"));
+    click(getButtonByText("Stage approved action"));
+    const receipt = read();
+    assert.equal(receipt.evidence_revision, 1);
+    assert.equal(receipt.external_action_sent, false);
+    assert.equal(new Date(receipt.staged_at_utc).toISOString(), receipt.staged_at_utc);
+    assert.ok(receipt.action_source_ids.every(id => receipt.evidence.some(source => source.id === id)));
+    assert.equal(receipt.evidence[0].correction, undefined);
+    click(getButtonByText("Simulate corrected evidence"));
+    assert.equal(download(), null);
+    click(getButtonByText("Approve as human"));
+    click(getButtonByText("Stage approved action"));
+    assert.equal(read().evidence_revision, 2);
+    assert.match(read().evidence[0].correction, /reconfirmation/);
+    click(getButtonByText("Reset gate"));
+    assert.equal(download(), null);
+  });
   it("requires recovered sources and fresh approval after a session loses its evidence", () => {
     renderWorkbench();
     const panel = getSection("Recommendation and gates");
