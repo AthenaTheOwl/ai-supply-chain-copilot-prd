@@ -134,16 +134,16 @@ operating-model layer ships in this pass.
 
 ## alternatives
 
-- `static_grid_plus_validators` — would add a `specs/0001-prd/` six-file
+- `static_grid_plus_validators`: would add a `specs/0001-prd/` six-file
   ledger and a static PRD manifest hash file. Rejected because the PRD
   is already organized by the README plus nine numbered sections; a
   specs ledger would copy text without adding a check the existing
   structure does not already perform.
-- `full_run_evidence` — would treat each PRD revision as a Run. Rejected
+- `full_run_evidence`: would treat each PRD revision as a Run. Rejected
   because no replayable trace exists for a markdown edit; the gate
   results would be a renaming of voice-lint plus check-no-bom plus the
   schema gates.
-- Stay outside the cross-repo grid — rejected because Phase A flagged
+- Stay outside the cross-repo grid, rejected because Phase A flagged
   this repo as the only portfolio repo without an `ops/` directory and
   Codex's review punch list named the same gap.
 
@@ -174,16 +174,16 @@ DEC is the place to amend.
 - The `decision.schema.json` source of truth at
   `https://raw.githubusercontent.com/AthenaTheOwl/athena-site/main/ops/schemas/decision.schema.json`.
 - `../procurement-negotiation-lab/decisions/DEC-CDCP-001-install-cdcp-governance.md`
-  — the worked install pattern from the sibling product repo.
-- `./README.md` — the PRD's entry surface.
-- `./04-product-requirements.md` — the document whose requirements the
+  (the worked install pattern from the sibling product repo).
+- `./README.md`: the PRD's entry surface.
+- `./04-product-requirements.md`: the document whose requirements the
   DEC ledger resolves.
 
 ## coverage
 
 This DEC introduces one new requirement ID for the install itself:
 
-- `R-PRD-004-1` — the markdown-only PRD repo runs the CDCP base-layer
+- `R-PRD-004-1`: the markdown-only PRD repo runs the CDCP base-layer
   gates (schema-cache-freshness, voice-lint, check-no-bom,
   validate-decisions) on every push to main.
 

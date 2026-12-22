@@ -1,4 +1,4 @@
-# 06 - Eval And Trust Model
+# 06: Eval And Trust Model
 
 ![Trust boundaries](./diagrams/trust-boundaries.png)
 

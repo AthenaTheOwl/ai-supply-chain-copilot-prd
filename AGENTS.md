@@ -55,17 +55,17 @@ lattice to gate.
 The CI workflow at `.github/workflows/run-evidence-gates.yml` runs the
 universal CDCP gates that apply to a static document:
 
-- `scripts/check_schema_cache_freshness.py` — cached schemas match
+- `scripts/check_schema_cache_freshness.py`: cached schemas match
   athena-site
-- `scripts/voice_lint.py` — banlist hard-FAIL on PRD copy and DECs
-- `scripts/check_no_bom.py` — no UTF-8 BOM anywhere
-- `scripts/validate_decisions.py` — every DEC validates against
+- `scripts/voice_lint.py`: banlist hard-FAIL on PRD copy and DECs
+- `scripts/check_no_bom.py`: no UTF-8 BOM anywhere
+- `scripts/validate_decisions.py`: every DEC validates against
   `decision.schema.json`
 
 Plus the prior repo gates that stay in place:
 
-- `npm ci && npm run build` — Vite prototype builds
-- `npm test` — Vitest smoke for the exception workbench
+- `npm ci && npm run build`: Vite prototype builds
+- `npm test`: Vitest smoke for the exception workbench
 
 Run the Python gates locally before commit:
 
