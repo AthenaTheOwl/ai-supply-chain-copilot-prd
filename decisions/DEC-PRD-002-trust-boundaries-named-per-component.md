@@ -84,12 +84,12 @@ deterministic policy checks.
 
 ## alternatives
 
-- One overall trust statement in a security section — rejected_because
+- One overall trust statement in a security section, rejected_because
   AI products fail at component seams, not at a single perimeter.
-- A separate security appendix — rejected_because reviewers read the
+- A separate security appendix: rejected_because reviewers read the
   architecture section and stop there; the boundary needs to live where
   the component is described.
-- No explicit trust boundaries, relying on infrastructure controls —
+- No explicit trust boundaries, relying on infrastructure controls,
   rejected_because the eval and refusal contract in §6 cannot reference
   boundaries that the architecture never named.
 
@@ -109,9 +109,9 @@ gate.
 
 ## evidence
 
-- [05-system-architecture.md](../05-system-architecture.md) — each
+- [05-system-architecture.md](../05-system-architecture.md): each
   component subsection ends with a trust-boundary statement.
-- [06-eval-and-trust-model.md](../06-eval-and-trust-model.md) — autonomy
+- [06-eval-and-trust-model.md](../06-eval-and-trust-model.md): autonomy
   boundaries section references the boundaries set in §5.
 
 ## rollback

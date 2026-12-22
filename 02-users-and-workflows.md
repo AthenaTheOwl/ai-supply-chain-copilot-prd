@@ -1,4 +1,4 @@
-# 02 - Users And Workflows
+# 02: Users And Workflows
 
 ![User journey](./diagrams/user-journey.png)
 

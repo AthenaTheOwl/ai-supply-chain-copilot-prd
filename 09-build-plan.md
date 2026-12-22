@@ -1,4 +1,4 @@
-# 09 - Build Plan
+# 09: Build Plan
 
 This section turns the PRD into an implementation path while keeping this repo
 markdown-only. The build should reuse four portfolio blocks:
@@ -21,7 +21,7 @@ decisions, gates, agent contracts, policies, event logs, and release ledgers.
 | Supplier negotiation posture | `procurement-negotiation-lab` | Negotiated-commitment simulator and consequence-before-math flow | Draft supplier asks with commercial context, expected concession, due time, and fallback | Drafts stay unsent until a named approver sends them. |
 | Delivery control | `ai-field-brief` / CDCP | Spec ledgers, DEC format, voice lint, role/tool/policy registries, event log, release ledger | Track each build slice with a spec, acceptance, decision records, proof refs, and release entry | Governance artifacts define what agents may change and what humans approve. |
 
-## Phase 0 - Control-plane extraction
+## Phase 0: Control-plane extraction
 
 Start by importing the compact CDCP shape. The target build needs a spec ledger,
 a decision log, proof refs, an event log, and the existing voice-lint rule set.
@@ -38,7 +38,7 @@ Trust boundary: CDCP governs delivery artifacts and agent permissions.
 Supplier-data access and operational actions require separate product policies
 and human approvals.
 
-## Phase 1 - Synthetic exception spine
+## Phase 1: Synthetic exception spine
 
 Build the first app repo around a fixture corpus before connecting live systems.
 Use the current PRD examples as seed cases, then add synthetic records for
@@ -59,7 +59,7 @@ action label.
 Trust boundary: fixtures are synthetic and may be broad. Live connectors use
 separate least-privilege production permissions.
 
-## Phase 2 - Retrieval, citations, and refusal
+## Phase 2: Retrieval, citations, and refusal
 
 Fork the retrieval discipline from `supplier-risk-rag-agent` before adding any
 agent loop. The first usable slice should accept an exception record, retrieve
@@ -78,7 +78,7 @@ Trust boundary: retrieval can search approved records and return cited context.
 Missing contract terms, restricted records, and action preparation stay outside
 retrieval.
 
-## Phase 3 - Dependency graph and scenario risk
+## Phase 3: Dependency graph and scenario risk
 
 Adapt `chip-supply-chain-map` after retrieval is stable. The graph should model
 the exception environment: supplier, part family, consuming site, transport
@@ -97,7 +97,7 @@ links back to source IDs and assumptions.
 Trust boundary: graph risk can prioritize queue order and explain chokepoints.
 Score-driven escalation requires the recommendation and human review layers.
 
-## Phase 4 - Recommendation and recovery comparison
+## Phase 4: Recommendation and recovery comparison
 
 Use `procurement-negotiation-lab` as the pattern for comparing actions before
 writing supplier-facing text. The recovery engine should score wait, expedite,
@@ -117,7 +117,7 @@ Trust boundary: the recommendation layer can rank options and draft. Sending,
 committing, cost approval, customer-promise changes, and exception closure stay
 in human and action layers.
 
-## Phase 5 - Human review and action receipts
+## Phase 5: Human review and action receipts
 
 Build the workflow screen around approval, rejection, edit, and reason capture.
 Priya can approve or edit supplier drafts. Marcus can approve supplier posture
@@ -137,7 +137,7 @@ Trust boundary: human review is where accountability moves from model output to
 named operator decision. The action layer accepts only approved structured
 requests.
 
-## Phase 6 - Alpha slice
+## Phase 6: Alpha slice
 
 The alpha slice should cover one planner team, one product family, one supplier,
 one transport lane, and read-only production context. Ship these P0 surfaces:

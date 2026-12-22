@@ -16,11 +16,11 @@ reversible: true | false
 
 Body sections:
 
-- `## decision` — the choice in two or three sentences
-- `## alternatives` — options considered with one-line rejected_because
-- `## rationale` — one or two paragraphs of reasoning
-- `## evidence` — file paths in this repo that show the decision applied
-- `## rollback` — what would have to change to reverse it
+- `## decision`: the choice in two or three sentences
+- `## alternatives`: options considered with one-line rejected_because
+- `## rationale`: one or two paragraphs of reasoning
+- `## evidence`: file paths in this repo that show the decision applied
+- `## rollback`: what would have to change to reverse it
 
 ## How to add a new DEC
 

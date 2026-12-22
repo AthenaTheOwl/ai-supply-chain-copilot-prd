@@ -1,4 +1,4 @@
-# 07 - Metrics And Launch Plan
+# 07: Metrics And Launch Plan
 
 ![Metric tree](./diagrams/metric-tree.png)
 

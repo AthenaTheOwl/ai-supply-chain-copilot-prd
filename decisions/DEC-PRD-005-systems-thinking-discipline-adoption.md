@@ -101,13 +101,13 @@ values.
 
 ## alternatives
 
-- Skip the per-repo adoption and let the schema-cache drift in —
+- Skip the per-repo adoption and let the schema-cache drift in,
   rejected_because the freshness gate would flag the drift and
   AGENTS.md would silently misname the contract.
-- Ratchet to hard failure on day one — rejected_because DEC-PRD-001
+- Ratchet to hard failure on day one, rejected_because DEC-PRD-001
   stays as a visible warning, mirroring DEC-CDCP-020's 30-day
   bootstrap window.
-- Retrofit all four existing DECs in this pass — rejected_because the
+- Retrofit all four existing DECs in this pass, rejected_because the
   task scope names three; the fourth stays as a deliberate warning
   surface until a later pass.
 
@@ -125,22 +125,22 @@ warning category in validate_decisions plus the refreshed cache.
 ## evidence
 
 - `../athena-site/decisions/DEC-CDCP-020-systems-thinking-discipline.md`
-  — upstream portfolio DEC.
-- `./DEC-PRD-004-install-cdcp-governance.md` — the install record this
+  (upstream portfolio DEC).
+- `./DEC-PRD-004-install-cdcp-governance.md`: the install record this
   DEC amends.
-- `./AGENTS.md` — the new top-level systems-thinking section.
-- `./scripts/validate_decisions.py` — the extended validator.
+- `./AGENTS.md`: the new top-level systems-thinking section.
+- `./scripts/validate_decisions.py`: the extended validator.
 
 ## coverage
 
 This DEC opens the R-PRD-5..8 requirement range for the
 systems-thinking discipline:
 
-- `R-PRD-5` — schemas-cache carries the four optional fields.
-- `R-PRD-6` — AGENTS.md names the four-field shape.
-- `R-PRD-7` — validate_decisions.py warns on missing fields when
+- `R-PRD-5`: schemas-cache carries the four optional fields.
+- `R-PRD-6`: AGENTS.md names the four-field shape.
+- `R-PRD-7`: validate_decisions.py warns on missing fields when
   status is approved.
-- `R-PRD-8` — DEC-PRD-002 through DEC-PRD-004 carry substantive values
+- `R-PRD-8`: DEC-PRD-002 through DEC-PRD-004 carry substantive values
   for the four fields.
 
 ## rollback

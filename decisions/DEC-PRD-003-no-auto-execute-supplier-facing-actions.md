@@ -92,13 +92,13 @@ named human approver before the action layer can execute.
 
 ## alternatives
 
-- Full automation for low-risk actions — rejected_because supplier
+- Full automation for low-risk actions, rejected_because supplier
   communication is high-stakes (financial and relational), and the
   product cannot reliably classify low-risk versus high-risk at alpha.
-- Opt-in automation per tenant — rejected_because it shifts the
+- Opt-in automation per tenant: rejected_because it shifts the
   unbounded-downside risk to the buyer's configuration choices and
   weakens the eval and audit story.
-- No automation at all (read-only synthesis) — rejected_because the
+- No automation at all (read-only synthesis), rejected_because the
   product still needs to draft, stage, and propose so planners save
   time; drafting is reversible and inspectable.
 
@@ -118,12 +118,12 @@ the operator's accountability model.
 
 ## evidence
 
-- [04-product-requirements.md](../04-product-requirements.md) — FR-7
+- [04-product-requirements.md](../04-product-requirements.md): FR-7
   (human approval gate), FR-12 (no auto-send), FR-13 (no autonomous ERP
   write).
-- [06-eval-and-trust-model.md](../06-eval-and-trust-model.md) — autonomy
+- [06-eval-and-trust-model.md](../06-eval-and-trust-model.md): autonomy
   boundaries and refusal behavior sections.
-- [08-risks-and-tradeoffs.md](../08-risks-and-tradeoffs.md) — risk row
+- [08-risks-and-tradeoffs.md](../08-risks-and-tradeoffs.md): risk row
   for hallucinated recommendations and the worked mitigation.
 
 ## rollback

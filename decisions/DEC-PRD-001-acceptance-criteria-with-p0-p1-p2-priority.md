@@ -56,13 +56,13 @@ useful for general availability or later scale.
 
 ## alternatives
 
-- Flat numbered list with no priority — rejected_because tradeoff
+- Flat numbered list with no priority, rejected_because tradeoff
   conversations get pushed into engineering planning instead of being
   resolved in the PRD.
-- MoSCoW (must, should, could, won't) — rejected_because it does not map
+- MoSCoW (must, should, could, won't), rejected_because it does not map
   cleanly to the alpha, beta, GA phases that drive the launch plan in
   §7.
-- Severity-only labels (critical, normal) — rejected_because severity is
+- Severity-only labels (critical, normal): rejected_because severity is
   about consequence of failure, not about shipping order.
 
 ## rationale
@@ -73,15 +73,15 @@ quietly becomes a P0 by the time engineering reads it, which inflates
 scope. Acceptance criteria turn each requirement into something
 testable; rationale lines make the prioritization auditable.
 
-The P0/P1/P2 ladder also aligns with the launch plan in §7
+The P0/P1/P2 ladder also matches the launch plan in §7
 (alpha/beta/GA gates) and the eval thresholds in §6, so the same scaffold
 runs end-to-end from requirement to gate.
 
 ## evidence
 
-- [04-product-requirements.md](../04-product-requirements.md) — every FR
+- [04-product-requirements.md](../04-product-requirements.md): every FR
   and NFR carries `P0`, `P1`, or `P2` with acceptance and rationale.
-- [07-metrics-and-launch-plan.md](../07-metrics-and-launch-plan.md) —
+- [07-metrics-and-launch-plan.md](../07-metrics-and-launch-plan.md):
   alpha, beta, and GA gates that consume the same priority tiers.
 
 ## rollback

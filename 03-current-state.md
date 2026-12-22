@@ -1,4 +1,4 @@
-# 03 - Current State Of Tooling
+# 03: Current State Of Tooling
 
 Most supply-chain organizations already have serious tooling. SAP Integrated
 Business Planning centralizes demand, supply, inventory, sales and operations,

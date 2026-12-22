@@ -1,4 +1,4 @@
-# 01 - The Problem
+# 01: The Problem
 
 At 2:07 a.m., Priya gets paged because a tier-2 supplier missed a delivery for
 a constrained controller board. The tier-1 contract manufacturer can still build

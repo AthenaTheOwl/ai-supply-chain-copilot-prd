@@ -1,4 +1,4 @@
-# 08 - Risks And Tradeoffs
+# 08: Risks And Tradeoffs
 
 The product sits inside high-consequence operations. The right posture is not
 "move fast and automate." It is "move faster where evidence is strong, slow down

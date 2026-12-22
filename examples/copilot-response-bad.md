@@ -1,4 +1,4 @@
-# Bad Copilot Response - Worked Failure Case
+# Bad Copilot Response: Worked Failure Case
 
 ## Bad output
 
